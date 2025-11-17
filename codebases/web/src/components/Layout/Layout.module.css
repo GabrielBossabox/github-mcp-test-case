@@ -1,7 +1,30 @@
+/**
+ * Layout Component Styles
+ * US-001 (Sidebar Navigation) - TASK-013-FE
+ * Integrated with Sidebar: margin-left adjustment for desktop
+ */
+
 .layout {
   min-height: 100vh;
   display: flex;
+}
+
+/* TASK-013-FE: Layout content wrapper (main + header) */
+.layoutContent {
+  flex: 1;
+  display: flex;
   flex-direction: column;
+  min-height: 100vh;
+  /* Mobile: No margin (sidebar overlays) */
+  margin-left: 0;
+  transition: margin-left 0.3s ease-in-out;
+}
+
+/* TASK-013-FE: Desktop - margin-left for sidebar space */
+@media (min-width: 768px) {
+  .layoutContent {
+    margin-left: 240px;
+  }
 }
 
 .header {
@@ -9,7 +32,7 @@
   border-bottom: 1px solid rgba(124, 58, 237, 0.2);
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 5;
 }
 
 .headerContainer {
@@ -29,43 +52,11 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-sm);
+  flex: 1;
+  justify-content: center;
 }
 
-.logo:hover {
-  color: var(--color-action);
-  transition: color var(--transition-base);
-}
-
-.nav {
-  display: none;
-}
-
-.navList {
-  display: flex;
-  gap: var(--spacing-lg);
-  list-style: none;
-}
-
-.navLink {
-  color: var(--color-text);
-  text-decoration: none;
-  font-weight: 500;
-  font-size: var(--font-size-base);
-  padding: var(--spacing-sm) var(--spacing-md);
-  border-radius: var(--radius-md);
-  transition: all var(--transition-base);
-}
-
-.navLink:hover {
-  background-color: var(--color-bg-alt);
-  color: var(--color-action);
-}
-
-.navLink.active {
-  background-color: var(--color-primary);
-  color: white;
-}
-
+/* TASK-012-FE: Hamburguer button styles (mobile only) */
 .menuButton {
   display: flex;
   align-items: center;
@@ -77,68 +68,34 @@
   padding: var(--spacing-sm);
   border-radius: var(--radius-md);
   transition: background-color var(--transition-base);
+  position: absolute;
+  left: var(--spacing-md);
 }
 
 .menuButton:hover {
   background-color: var(--color-bg-alt);
 }
 
+.menuButton:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 .menuIcon {
   width: 24px;
-  height: 24px;
+  height: 18px;
   display: flex;
   flex-direction: column;
-  justify-content: space-around;
+  justify-content: space-between;
 }
 
 .menuIcon span {
   display: block;
   height: 2px;
+  width: 100%;
   background-color: currentColor;
   border-radius: 2px;
   transition: all var(--transition-base);
-}
-
-.mobileNav {
-  display: block;
-  background-color: var(--color-secondary);
-  border-top: 1px solid rgba(124, 58, 237, 0.2);
-  overflow: hidden;
-  max-height: 0;
-  transition: max-height var(--transition-base);
-}
-
-.mobileNav.open {
-  max-height: 300px;
-}
-
-.mobileNavList {
-  list-style: none;
-  padding: var(--spacing-md);
-}
-
-.mobileNavList li {
-  margin-bottom: var(--spacing-sm);
-}
-
-.mobileNavLink {
-  display: block;
-  color: var(--color-text);
-  text-decoration: none;
-  font-weight: 500;
-  padding: var(--spacing-md);
-  border-radius: var(--radius-md);
-  transition: all var(--transition-base);
-}
-
-.mobileNavLink:hover {
-  background-color: var(--color-bg-alt);
-  color: var(--color-action);
-}
-
-.mobileNavLink.active {
-  background-color: var(--color-primary);
-  color: white;
 }
 
 .main {
@@ -155,17 +112,14 @@
   padding: 0 var(--spacing-md);
 }
 
+/* Desktop adjustments */
 @media (min-width: 768px) {
-  .nav {
-    display: block;
-  }
-
   .menuButton {
     display: none;
   }
 
-  .mobileNav {
-    display: none;
+  .logo {
+    justify-content: flex-start;
   }
 
   .headerContainer {

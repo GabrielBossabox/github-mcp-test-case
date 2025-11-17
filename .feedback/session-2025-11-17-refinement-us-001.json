@@ -1,0 +1,49 @@
+{
+  "session_id": "2025-11-17-refinement-us-001",
+  "workflow": "refinement",
+  "capability": "refinement",
+  "timestamp": "2025-11-17T00:00:00Z",
+  "us_id": "US-001",
+  "us_title": "Sidebar de Navegação com Links para Páginas",
+  "feedback": {
+    "granularity": {
+      "rating": "Ideal",
+      "score": 5
+    },
+    "coverage_confidence": {
+      "rating": "Total confiança",
+      "score": 5
+    },
+    "estimation": {
+      "rating": "Realistas",
+      "score": 5
+    },
+    "utility": {
+      "rating": "Muito Útil",
+      "score": 5
+    },
+    "overall_score": 5.0,
+    "user_comments": "Tasks com tamanho perfeito, 100% cobertura garante que nada será esquecido, estimativas realistas. Workflow economizou muito tempo, tasks prontas para implementação."
+  },
+  "outputs": {
+    "tasks_file": "implementations/US-001-sidebar-navigation/tasks.md",
+    "total_tasks": 18,
+    "optional_tasks": 1,
+    "estimated_hours": 14.5,
+    "coverage_percentage": 100
+  },
+  "validation": {
+    "acs_covered": "6/6",
+    "e2e_tests_covered": "7/7",
+    "technical_specs_covered": "6/6",
+    "design_specs_covered": "4/4",
+    "special_considerations_covered": "3/3",
+    "coverage_status": "approved",
+    "gaps_identified": []
+  },
+  "task_breakdown": {
+    "frontend": 13,
+    "e2e_tests": 5,
+    "documentation": 1
+  }
+}

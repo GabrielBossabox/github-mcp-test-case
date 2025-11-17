@@ -1,0 +1,45 @@
+{
+  "session_id": "2025-11-17-initiative-start-create-us",
+  "workflow": "initiative-start + create-us",
+  "capability": "product_management",
+  "timestamp": "2025-11-17T00:00:00Z",
+  "initiative": "menu lateral com links para outras páginas da aplicação",
+  "classification": "ATOMIC",
+  "user_story_generated": "US-001",
+  "feedback": {
+    "quality": {
+      "rating": "Excelente",
+      "score": 5
+    },
+    "alignment": {
+      "rating": "Totalmente Alinhada",
+      "score": 5
+    },
+    "estimation": {
+      "rating": "Realista",
+      "score": 5
+    },
+    "utility": {
+      "rating": "Muito Útil",
+      "score": 5
+    },
+    "overall_score": 5.0,
+    "user_comments": "US clara, completa, bem detalhada. Nada a melhorar. Workflow economizou muito tempo e gerou documento de alta qualidade."
+  },
+  "outputs": {
+    "user_story_file": "implementations/US-001-sidebar-navigation.md",
+    "traceability_matrix": "implementations/TRACEABILITY_MATRIX.md",
+    "epic_count": 1,
+    "story_count": 1,
+    "task_count": 5,
+    "estimated_hours": 14
+  },
+  "validation": {
+    "quality_score": 98,
+    "pm_decision": "approved"
+  },
+  "warmup_status": {
+    "warmup_tech": "completed",
+    "warmup_product": "pending"
+  }
+}
