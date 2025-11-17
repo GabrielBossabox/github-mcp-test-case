@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feedback>
+  <feedback_id>{{feedback_id}}</feedback_id>
+  <session_id>{{session_id}}</session_id>
+  <agent_name>{{agent_name}}</agent_name>
+  <timestamp>{{timestamp}}</timestamp>
+  <user>{{user_email}}</user>
+  <capability>{{capability}}</capability>
+  <workflow_summary>{{workflow_summary}}</workflow_summary>
+
+  <ratings>
+    <overall_satisfaction>{{overall_satisfaction}}</overall_satisfaction>
+    <speed>{{speed}}</speed>
+    <usability>{{usability}}</usability>
+    <output_quality>{{output_quality}}</output_quality>
+
+    <!-- Ratings específicos para SWE capability -->
+    <code_quality>{{code_quality}}</code_quality>
+    <test_coverage>{{test_coverage}}</test_coverage>
+    <plan_accuracy>{{plan_accuracy}}</plan_accuracy>
+    <implementation_completeness>{{implementation_completeness}}</implementation_completeness>
+    <tdd_satisfaction>{{tdd_satisfaction}}</tdd_satisfaction>
+  </ratings>
+
+  <qualitative_feedback>
+    <what_worked_well>{{what_worked_well}}</what_worked_well>
+    <what_needs_improvement>{{what_needs_improvement}}</what_needs_improvement>
+    <specific_issues>
+      <issue>{{issue_1}}</issue>
+      <issue>{{issue_2}}</issue>
+    </specific_issues>
+    <workflow_improvements>{{workflow_improvements}}</workflow_improvements>
+    <architecture_adherence>{{architecture_adherence}}</architecture_adherence>
+    <build_success>{{build_success}}</build_success>
+  </qualitative_feedback>
+
+  <preferences_learned>
+    <description>{{preferences_description}}</description>
+    <updates>{{preferences_updates}}</updates>
+  </preferences_learned>
+</feedback>

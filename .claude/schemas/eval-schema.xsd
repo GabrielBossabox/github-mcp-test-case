@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <!-- Root Element -->
+    <xs:element name="eval">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="metadata" type="MetadataType"/>
+                <xs:element name="test_suite" type="TestSuiteType"/>
+                <xs:element name="execution" type="ExecutionType"/>
+                <xs:element name="reporting" type="ReportingType"/>
+            </xs:sequence>
+            <xs:attribute name="id" type="xs:string" use="required"/>
+            <xs:attribute name="version" type="xs:string" use="required"/>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Metadata Type -->
+    <xs:complexType name="MetadataType">
+        <xs:sequence>
+            <xs:element name="name" type="xs:string"/>
+            <xs:element name="description" type="xs:string"/>
+            <xs:element name="target_agent" type="xs:string"/>
+            <xs:element name="author" type="xs:string"/>
+            <xs:element name="created_at" type="xs:date"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Test Suite Type -->
+    <xs:complexType name="TestSuiteType">
+        <xs:sequence>
+            <xs:element name="test_case" type="TestCaseType" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Test Case Type -->
+    <xs:complexType name="TestCaseType">
+        <xs:sequence>
+            <xs:element name="name" type="xs:string"/>
+            <xs:element name="description" type="xs:string"/>
+            <xs:element name="input" type="InputType"/>
+            <xs:element name="expected" type="ExpectedType"/>
+            <xs:element name="assertions" type="AssertionsType"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:string" use="required"/>
+        <xs:attribute name="priority" type="PriorityType" use="required"/>
+    </xs:complexType>
+
+    <!-- Priority Type -->
+    <xs:simpleType name="PriorityType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="low"/>
+            <xs:enumeration value="medium"/>
+            <xs:enumeration value="high"/>
+            <xs:enumeration value="critical"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Input Type -->
+    <xs:complexType name="InputType">
+        <xs:sequence>
+            <xs:element name="prompt" type="xs:string"/>
+            <xs:element name="parameters" type="ParametersType" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Parameters Type -->
+    <xs:complexType name="ParametersType">
+        <xs:sequence>
+            <xs:element name="parameter" maxOccurs="unbounded">
+                <xs:complexType>
+                    <xs:simpleContent>
+                        <xs:extension base="xs:string">
+                            <xs:attribute name="name" type="xs:string" use="required"/>
+                            <xs:attribute name="type" type="xs:string"/>
+                        </xs:extension>
+                    </xs:simpleContent>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Expected Type -->
+    <xs:complexType name="ExpectedType" mixed="true">
+        <xs:sequence>
+            <xs:any minOccurs="0" maxOccurs="unbounded" processContents="skip"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Assertions Type -->
+    <xs:complexType name="AssertionsType">
+        <xs:sequence>
+            <xs:element name="assert" type="AssertType" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Assert Type -->
+    <xs:complexType name="AssertType">
+        <xs:simpleContent>
+            <xs:extension base="xs:string">
+                <xs:attribute name="type" type="AssertionTypeEnum" use="required"/>
+                <xs:attribute name="field" type="xs:string" use="required"/>
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+
+    <!-- Assertion Type Enum -->
+    <xs:simpleType name="AssertionTypeEnum">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="equals"/>
+            <xs:enumeration value="not_equals"/>
+            <xs:enumeration value="contains"/>
+            <xs:enumeration value="not_contains"/>
+            <xs:enumeration value="greater_than"/>
+            <xs:enumeration value="less_than"/>
+            <xs:enumeration value="matches_regex"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Execution Type -->
+    <xs:complexType name="ExecutionType">
+        <xs:sequence>
+            <xs:element name="mode" type="ExecutionModeType"/>
+            <xs:element name="timeout_per_test" type="xs:integer"/>
+            <xs:element name="stop_on_failure" type="xs:boolean"/>
+            <xs:element name="retry_on_error" type="xs:boolean"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Execution Mode Type -->
+    <xs:simpleType name="ExecutionModeType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="sequential"/>
+            <xs:enumeration value="parallel"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Reporting Type -->
+    <xs:complexType name="ReportingType">
+        <xs:sequence>
+            <xs:element name="format" type="ReportFormatType"/>
+            <xs:element name="output_file" type="OutputFileType"/>
+            <xs:element name="sections" type="SectionsType"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Report Format Type -->
+    <xs:simpleType name="ReportFormatType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="markdown"/>
+            <xs:enumeration value="json"/>
+            <xs:enumeration value="html"/>
+            <xs:enumeration value="xml"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Output File Type -->
+    <xs:complexType name="OutputFileType">
+        <xs:sequence>
+            <xs:element name="filename" type="xs:string"/>
+            <xs:element name="default_directory" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Sections Type -->
+    <xs:complexType name="SectionsType">
+        <xs:sequence>
+            <xs:element name="section" maxOccurs="unbounded">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="include" type="xs:string" maxOccurs="unbounded"/>
+                    </xs:sequence>
+                    <xs:attribute name="name" type="xs:string" use="required"/>
+                    <xs:attribute name="enabled" type="xs:boolean" use="required"/>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+
+</xs:schema>
