@@ -1,5 +1,7 @@
 import { defineConfig } from '@playwright/test';
 
+/* global process */
+
 export default defineConfig({
     testDir: './tests',
     fullyParallel: false,
