@@ -38,6 +38,19 @@ export default function Layout() {
               </li>
               <li>
                 <NavLink
+                  to="/login"
+                  className={({ isActive }) =>
+                    isActive
+                      ? `${styles.navLink} ${styles.active}`
+                      : styles.navLink
+                  }
+                  data-testid="login-button"
+                >
+                  login
+                </NavLink>
+              </li>
+              <li>
+                <NavLink
                   to="/historico"
                   className={({ isActive }) =>
                     isActive
@@ -80,6 +93,20 @@ export default function Layout() {
                 onClick={closeMobileMenu}
               >
                 Encurtar
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to="/login"
+                className={({ isActive }) =>
+                  isActive
+                    ? `${styles.mobileNavLink} ${styles.active}`
+                    : styles.mobileNavLink
+                }
+                onClick={closeMobileMenu}
+                data-testid="login-button-mobile"
+              >
+                login
               </NavLink>
             </li>
             <li>
